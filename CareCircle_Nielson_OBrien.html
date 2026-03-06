@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerAI™ Care Circle | Nielson Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1221; --navy-card: #111d33; --navy-surface: #0e1829;
+    --teal: #4ECDC4; --teal-dim: rgba(78,205,196,0.12);
+    --red: #FF6B6B; --red-dim: rgba(255,107,107,0.13);
+    --amber: #FFB347; --amber-dim: rgba(255,179,71,0.13);
+    --green: #6BCB77; --green-dim: rgba(107,203,119,0.13);
+    --blue: #74B9FF; --blue-dim: rgba(116,185,255,0.13);
+    --purple: #C084FC; --purple-dim: rgba(192,132,252,0.13);
+    --pink: #F472B6; --pink-dim: rgba(244,114,182,0.13);
+    --border: rgba(78,205,196,0.14); --border-subtle: rgba(255,255,255,0.06);
+    --text: #dde3ed; --text-muted: #7a879c; --text-dim: #4e5d72;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--navy); color:var(--text); font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.5; }
+  .page { max-width:1000px; margin:0 auto; padding:0 0 80px; }
+
+  /* ── HEADER ── */
+  .header {
+    background:linear-gradient(180deg,#0d1a30 0%,#0b1221 100%);
+    border-bottom:1px solid var(--border);
+    padding:32px 40px 24px;
+    position:relative; overflow:hidden;
+  }
+  .header::before {
+    content:''; position:absolute; top:-100px; right:-100px;
+    width:400px; height:400px;
+    background:radial-gradient(circle,rgba(78,205,196,0.07) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .header::after {
+    content:''; position:absolute; bottom:-60px; left:-60px;
+    width:250px; height:250px;
+    background:radial-gradient(circle,rgba(244,114,182,0.05) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .brand { font-family:'Playfair Display',serif; font-size:13px; font-weight:600; letter-spacing:0.18em; color:var(--teal); text-transform:uppercase; margin-bottom:6px; }
+  .circle-title { font-family:'Playfair Display',serif; font-size:34px; font-weight:600; color:#fff; margin-bottom:6px; }
+  .circle-sub { font-size:10px; color:var(--text-muted); letter-spacing:0.1em; }
+  .header-meta { margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle); display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .meta-pill { display:flex; align-items:center; gap:8px; font-size:9px; letter-spacing:0.1em; color:var(--text-muted); text-transform:uppercase; }
+  .meta-dot { width:7px; height:7px; border-radius:50%; }
+  .meta-dot.teal  { background:var(--teal); box-shadow:0 0 6px rgba(78,205,196,0.5); }
+  .meta-dot.pink  { background:var(--pink); box-shadow:0 0 6px rgba(244,114,182,0.5); }
+
+  /* ── CARE CIRCLE VISUAL ── */
+  .circle-visual {
+    padding:36px 40px 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+    position:relative;
+    margin-bottom:40px;
+  }
+  .member-card {
+    background:var(--navy-card);
+    border-radius:16px;
+    padding:24px 28px;
+    width:280px;
+    flex-shrink:0;
+    position:relative;
+    transition:transform 0.2s;
+    text-decoration:none;
+    display:block;
+  }
+  .member-card:hover { transform:translateY(-4px); }
+  .member-card.cynthia { border:1px solid rgba(78,205,196,0.3); }
+  .member-card.katie   { border:1px solid rgba(244,114,182,0.3); }
+  .member-tag {
+    font-size:8px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+    padding:3px 10px; border-radius:3px; margin-bottom:12px; display:inline-block;
+  }
+  .member-card.cynthia .member-tag { background:var(--teal-dim); color:var(--teal); }
+  .member-card.katie   .member-tag { background:var(--pink-dim); color:var(--pink); }
+  .member-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:600; color:#fff; margin-bottom:3px; }
+  .member-dob  { font-size:9px; color:var(--text-muted); margin-bottom:16px; }
+  .member-systems { display:flex; flex-direction:column; gap:6px; }
+  .sys-row { display:flex; align-items:center; justify-content:space-between; }
+  .sys-row-name { font-size:9px; color:var(--text-muted); letter-spacing:0.06em; }
+  .sys-row-badge { font-size:8px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:1px 7px; border-radius:3px; }
+  .sys-row-badge.concern  { background:var(--amber-dim);  color:var(--amber); }
+  .sys-row-badge.monitor  { background:var(--blue-dim);   color:var(--blue); }
+  .sys-row-badge.optimal  { background:var(--green-dim);  color:var(--green); }
+  .sys-row-badge.critical { background:var(--red-dim);    color:var(--red); }
+  .sys-row-badge.action   { background:var(--purple-dim); color:var(--purple); }
+  .sys-row-badge.na       { background:rgba(255,255,255,0.05); color:var(--text-dim); }
+  .view-btn {
+    display:block; margin-top:18px; text-align:center;
+    font-size:9px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    padding:9px 16px; border-radius:7px; text-decoration:none; transition:opacity 0.2s;
+  }
+  .view-btn:hover { opacity:0.8; }
+  .member-card.cynthia .view-btn { background:rgba(78,205,196,0.12); color:var(--teal); border:1px solid rgba(78,205,196,0.25); }
+  .member-card.katie   .view-btn { background:rgba(244,114,182,0.12); color:var(--pink); border:1px solid rgba(244,114,182,0.25); }
+
+  /* ── CONNECTION LINE ── */
+  .connector {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:0 10px;
+    position:relative;
+    min-width:120px;
+  }
+  .connector-line {
+    width:100%; height:1px;
+    background:linear-gradient(90deg,rgba(78,205,196,0.4),rgba(244,114,182,0.4));
+    position:relative;
+    margin-bottom:10px;
+  }
+  .connector-line::before, .connector-line::after {
+    content:''; position:absolute; top:50%; transform:translateY(-50%);
+    width:6px; height:6px; border-radius:50%;
+  }
+  .connector-line::before { left:0;  background:var(--teal); box-shadow:0 0 8px rgba(78,205,196,0.7); }
+  .connector-line::after  { right:0; background:var(--pink); box-shadow:0 0 8px rgba(244,114,182,0.7); }
+  .connector-label { font-size:8.5px; letter-spacing:0.14em; color:var(--teal); text-transform:uppercase; text-align:center; line-height:1.5; }
+
+  /* ── SECTION ── */
+  .section { padding:0 40px; margin-bottom:44px; }
+  .section-title { font-size:10px; letter-spacing:0.22em; color:var(--text-muted); text-transform:uppercase; font-weight:600; margin-bottom:20px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle); }
+  .section-divider { height:1px; background:var(--border-subtle); margin:0 40px 36px; }
+
+  /* ── SHARED INSIGHTS ── */
+  .insight-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:0; }
+  .shared-insight {
+    background:rgba(78,205,196,0.04);
+    border:1px solid rgba(78,205,196,0.2);
+    border-radius:10px;
+    padding:18px 20px;
+    position:relative;
+  }
+  .shared-insight::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--teal); border-radius:10px 0 0 10px; }
+  .shared-insight.amber { border-color:rgba(255,179,71,0.25); }
+  .shared-insight.amber::before { background:var(--amber); }
+  .shared-insight.red { border-color:rgba(255,107,107,0.25); }
+  .shared-insight.red::before { background:var(--red); }
+  .shared-insight.green { border-color:rgba(107,203,119,0.25); }
+  .shared-insight.green::before { background:var(--green); }
+  .si-label { font-size:9px; letter-spacing:0.16em; color:var(--teal); text-transform:uppercase; font-weight:600; margin-bottom:8px; }
+  .shared-insight.amber .si-label { color:var(--amber); }
+  .shared-insight.red   .si-label { color:var(--red); }
+  .shared-insight.green .si-label { color:var(--green); }
+  .si-body { font-family:'Playfair Display',serif; font-size:12px; line-height:1.7; color:#b8c4d4; }
+  .si-body strong { font-style:italic; color:var(--teal); }
+  .shared-insight.amber .si-body strong { color:var(--amber); }
+  .shared-insight.red   .si-body strong { color:var(--red); }
+  .shared-insight.green .si-body strong { color:var(--green); }
+
+  /* ── SIDE-BY-SIDE COMPARISON ── */
+  .compare-table { width:100%; border-collapse:collapse; }
+  .compare-table th { font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-dim); padding:0 0 10px; text-align:left; font-weight:500; }
+  .compare-table th.right { text-align:right; }
+  .compare-table td { padding:10px 0; border-bottom:1px solid var(--border-subtle); vertical-align:middle; }
+  .compare-table tr:last-child td { border-bottom:none; }
+  .compare-table .marker-col { font-size:10px; color:var(--text-muted); text-align:center; letter-spacing:0.04em; width:34%; }
+  .compare-table .val-col { width:33%; }
+  .val-wrap { display:flex; flex-direction:column; gap:2px; }
+  .val-wrap.right { align-items:flex-end; }
+  .val-num { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; line-height:1; }
+  .val-unit { font-size:8.5px; color:var(--text-dim); }
+  .val-badge { font-size:7.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:1px 6px; border-radius:2px; width:fit-content; margin-top:2px; }
+  .val-badge.optimal  { background:var(--green-dim); color:var(--green); }
+  .val-badge.normal   { background:var(--teal-dim);  color:var(--teal); }
+  .val-badge.concern  { background:var(--amber-dim); color:var(--amber); }
+  .val-badge.high     { background:var(--red-dim);   color:var(--red); }
+  .val-badge.monitor  { background:var(--blue-dim);  color:var(--blue); }
+  .val-badge.critical { background:var(--red-dim);   color:var(--red); }
+  .val-badge.na       { background:rgba(255,255,255,0.05); color:var(--text-dim); }
+  .val-num.green   { color:var(--green); }
+  .val-num.teal    { color:var(--teal); }
+  .val-num.amber   { color:var(--amber); }
+  .val-num.red     { color:var(--red); }
+  .val-num.blue    { color:var(--blue); }
+  .val-num.dim     { color:var(--text-dim); }
+  .marker-label { font-size:10px; color:var(--text); font-weight:500; display:block; text-align:center; line-height:1.4; }
+  .marker-sublabel { font-size:8.5px; color:var(--text-dim); display:block; text-align:center; margin-top:2px; }
+
+  /* col headers */
+  .col-header-cynthia { color:var(--teal) !important; }
+  .col-header-katie   { color:var(--pink) !important; text-align:right !important; }
+
+  /* ── JOINT ACTIONS ── */
+  .joint-action { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--border-subtle); align-items:flex-start; }
+  .joint-action:last-child { border-bottom:none; }
+  .ja-icon { font-size:18px; min-width:30px; padding-top:2px; }
+  .ja-body { flex:1; }
+  .ja-title { font-size:11px; font-weight:600; color:#fff; margin-bottom:5px; line-height:1.4; }
+  .ja-text  { font-size:10px; color:var(--text-muted); line-height:1.6; }
+  .ja-members { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .ja-tag { font-size:8px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:2px 8px; border-radius:3px; }
+  .ja-tag.cynthia { background:rgba(78,205,196,0.1); color:var(--teal); }
+  .ja-tag.katie   { background:rgba(244,114,182,0.1); color:var(--pink); }
+  .ja-tag.both    { background:rgba(255,179,71,0.1); color:var(--amber); }
+  .ja-tag.specialty { background:rgba(255,255,255,0.05); color:var(--text-muted); }
+
+  /* ── FOOTER ── */
+  .report-footer { padding:24px 40px 0; border-top:1px solid var(--border-subtle); margin-top:40px; font-size:9px; color:var(--text-dim); line-height:1.7; letter-spacing:0.04em; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">HerAI™ Care Circle</div>
+    <div class="circle-title">Nielson Family Health</div>
+    <div class="circle-sub">Shared health intelligence · Coordinated care · Feb–Mar 2026</div>
+    <div class="header-meta">
+      <div class="meta-pill"><div class="meta-dot teal"></div>Cynthia Nielson · Age 54 · Perimenopausal</div>
+      <div class="meta-pill" style="color:var(--text-dim)">·</div>
+      <div class="meta-pill"><div class="meta-dot pink"></div>Katie G. O'Brien · Age 53 · Postmenopausal</div>
+      <div class="meta-pill" style="margin-left:auto; font-size:9px; color:var(--text-dim)">This report is for informational and care coordination purposes only. © 2026 HerAI™</div>
+    </div>
+  </div>
+
+  <!-- CARE CIRCLE VISUAL -->
+  <div class="circle-visual">
+
+    <!-- CYNTHIA -->
+    <a class="member-card cynthia" href="Cynthia_Nielson_HerAI_Report.html">
+      <span class="member-tag">Care Circle Member</span>
+      <div class="member-name">Cynthia Nielson</div>
+      <div class="member-dob">DOB: Aug 20, 1971 · Age 54 · Perimenopausal · Lab: Feb 2, 2026</div>
+      <div class="member-systems">
+        <div class="sys-row"><span class="sys-row-name">♥ Heart</span><span class="sys-row-badge concern">Concern</span></div>
+        <div class="sys-row"><span class="sys-row-name">🦴 Bone</span><span class="sys-row-badge na">Not Tested</span></div>
+        <div class="sys-row"><span class="sys-row-name">🧠 Brain</span><span class="sys-row-badge optimal">Optimal</span></div>
+        <div class="sys-row"><span class="sys-row-name">⚗️ Metabolic</span><span class="sys-row-badge optimal">Optimal</span></div>
+        <div class="sys-row"><span class="sys-row-name">🛡 Immune</span><span class="sys-row-badge optimal">Optimal</span></div>
+      </div>
+      <span class="view-btn">View Full Report →</span>
+    </a>
+
+    <!-- CONNECTOR -->
+    <div class="connector">
+      <div class="connector-line"></div>
+      <div class="connector-label">Care<br>Circle<br>Link</div>
+    </div>
+
+    <!-- KATIE -->
+    <a class="member-card katie" href="KatieGlynn_HerAI_Report.html">
+      <span class="member-tag">Care Circle Member</span>
+      <div class="member-name">Katie G. O'Brien</div>
+      <div class="member-dob">DOB: Jun 19, 1972 · Age 53 · Postmenopausal · Lab: Feb 25, 2026</div>
+      <div class="member-systems">
+        <div class="sys-row"><span class="sys-row-name">♥ Heart</span><span class="sys-row-badge monitor">Monitor</span></div>
+        <div class="sys-row"><span class="sys-row-name">🦴 Bone</span><span class="sys-row-badge concern">Concern</span></div>
+        <div class="sys-row"><span class="sys-row-name">⚗️ Metabolic</span><span class="sys-row-badge optimal">Optimal</span></div>
+        <div class="sys-row"><span class="sys-row-name">🌸 Hormonal</span><span class="sys-row-badge monitor">Monitor</span></div>
+        <div class="sys-row"><span class="sys-row-name">🛡 Immune</span><span class="sys-row-badge action">Action</span></div>
+      </div>
+      <span class="view-btn">View Full Report →</span>
+    </a>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SHARED INSIGHTS -->
+  <div class="section">
+    <div class="section-title">■ Care Circle Shared Insights · OpenEvidence</div>
+    <div class="insight-grid">
+
+      <div class="shared-insight amber">
+        <div class="si-label">⚠ Shared Cardiovascular Risk Pattern</div>
+        <div class="si-body">Both Cynthia and Katie carry elevated <strong>Lp(a)</strong> — Cynthia at 183 nmol/L (2.4× the high-risk threshold) and Katie at 46 mg/dL (above the ≥30 mg/dL cutoff). Lp(a) is genetically determined, meaning this shared pattern likely reflects a <strong>familial lipoprotein phenotype</strong>. Both women's LDL values also exceed the recommended aggressive target of &lt;70 mg/dL in the context of Lp(a) elevation. A shared conversation with a cardiologist — potentially including genetic lipid testing — is warranted for both members.</div>
+      </div>
+
+      <div class="shared-insight">
+        <div class="si-label">🌸 Shared Hormonal Transition Window</div>
+        <div class="si-body">Cynthia (54, perimenopausal) and Katie (53, confirmed postmenopausal via FSH 41.8) are both navigating the <strong>menopause transition</strong> — the highest-risk window for accelerating bone loss, cardiovascular risk shift, and metabolic change. Both women are within the 10-year window where <strong>Menopause Hormone Therapy (MHT)</strong> carries documented bone and cardiovascular protective benefits per NAMS 2022 and ESC guidelines. A coordinated discussion with a menopause specialist could benefit both members simultaneously.</div>
+      </div>
+
+      <div class="shared-insight green">
+        <div class="si-label">✓ Shared Metabolic Strength</div>
+        <div class="si-body">Both women demonstrate <strong>excellent metabolic health</strong>. Cynthia's CMP shows normal kidney function (eGFR 75), healthy liver enzymes, and glucose of 81 mg/dL indicating strong insulin sensitivity. Katie's HbA1c of 5.4% is stable across 5 years — remarkable given the perimenopausal metabolic risk trajectory. Neither shows signs of diabetes, metabolic syndrome, or organ dysfunction. This shared metabolic resilience is a meaningful protective asset for long-term cardiovascular and cognitive health.</div>
+      </div>
+
+      <div class="shared-insight">
+        <div class="si-label">🦴 Bone Health — Divergent Paths</div>
+        <div class="si-body">Bone health is the area of greatest divergence. <strong>Katie has documented secondary hyperparathyroidism</strong> (PTH rising 46 → 62 over 3 years) driven by Vitamin D insufficiency — an actionable and treatable pattern. <strong>Cynthia has no bone markers on file</strong> — this gap is a priority to close. Given shared perimenopausal status and the familial Lp(a) pattern suggesting possible genetic cardiovascular overlap, <strong>baseline DXA scans and bone panel testing</strong> for both members would establish important shared family health context.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SIDE-BY-SIDE COMPARISON -->
+  <div class="section">
+    <div class="section-title">Side-by-Side Biomarker Comparison</div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th class="col-header-cynthia">Cynthia Nielson</th>
+          <th class="marker-col">Marker</th>
+          <th class="col-header-katie">Katie O'Brien</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- CARDIOVASCULAR -->
+        <tr>
+          <td colspan="3" style="padding:14px 0 6px; font-size:9px; letter-spacing:0.2em; color:var(--text-dim); text-transform:uppercase;">— Cardiovascular —</td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num red">183</span><span class="val-unit">nmol/L</span><span class="val-badge high">High</span></div></td>
+          <td class="marker-col"><span class="marker-label">Lp(a)</span><span class="marker-sublabel">High-risk: &gt;75 nmol/L / &gt;30 mg/dL</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num amber">46</span><span class="val-unit">mg/dL</span><span class="val-badge concern">Elevated</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num teal">93</span><span class="val-unit">mg/dL</span><span class="val-badge normal">Near Optimal</span></div></td>
+          <td class="marker-col"><span class="marker-label">LDL Cholesterol</span><span class="marker-sublabel">Optimal: &lt;70 w/ Lp(a) risk</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num red">110</span><span class="val-unit">mg/dL</span><span class="val-badge high">High</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">86</span><span class="val-unit">mg/dL</span><span class="val-badge optimal">Excellent</span></div></td>
+          <td class="marker-col"><span class="marker-label">HDL Cholesterol</span><span class="marker-sublabel">Desired: &gt;49–50 mg/dL</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num green">120+</span><span class="val-unit">mg/dL</span><span class="val-badge optimal">Excellent</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">100</span><span class="val-unit">mg/dL</span><span class="val-badge optimal">Optimal</span></div></td>
+          <td class="marker-col"><span class="marker-label">Triglycerides</span><span class="marker-sublabel">Desired: &lt;150 mg/dL</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num green">49</span><span class="val-unit">mg/dL</span><span class="val-badge optimal">Excellent</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">83</span><span class="val-unit">mg/dL</span><span class="val-badge normal">Normal</span></div></td>
+          <td class="marker-col"><span class="marker-label">ApoB</span><span class="marker-sublabel">Optimal: &lt;80 mg/dL w/ Lp(a)</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num green">84</span><span class="val-unit">mg/dL</span><span class="val-badge normal">Normal</span></div></td>
+        </tr>
+
+        <!-- METABOLIC -->
+        <tr>
+          <td colspan="3" style="padding:14px 0 6px; font-size:9px; letter-spacing:0.2em; color:var(--text-dim); text-transform:uppercase;">— Metabolic —</td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">81</span><span class="val-unit">mg/dL</span><span class="val-badge optimal">Optimal</span></div></td>
+          <td class="marker-col"><span class="marker-label">Glucose</span><span class="marker-sublabel">Desired: 65–99 mg/dL</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num teal">—</span><span class="val-unit">HbA1c: 5.4%</span><span class="val-badge optimal">Excellent</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">0.91</span><span class="val-unit">mg/dL · eGFR 75</span><span class="val-badge optimal">Normal</span></div></td>
+          <td class="marker-col"><span class="marker-label">Creatinine / eGFR</span><span class="marker-sublabel">Desired: eGFR ≥60</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num teal">—</span><span class="val-unit">Not tested</span><span class="val-badge na">—</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">4.3</span><span class="val-unit">g/dL</span><span class="val-badge optimal">Optimal</span></div></td>
+          <td class="marker-col"><span class="marker-label">Albumin</span><span class="marker-sublabel">Desired: 3.6–5.1</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num green">5.0</span><span class="val-unit">g/dL</span><span class="val-badge optimal">Optimal</span></div></td>
+        </tr>
+
+        <!-- BONE -->
+        <tr>
+          <td colspan="3" style="padding:14px 0 6px; font-size:9px; letter-spacing:0.2em; color:var(--text-dim); text-transform:uppercase;">— Bone Health —</td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num dim">—</span><span class="val-unit">Not tested</span><span class="val-badge na">Gap</span></div></td>
+          <td class="marker-col"><span class="marker-label">Vitamin D (25-OH)</span><span class="marker-sublabel">Optimal: 40–60 ng/mL</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num amber">31</span><span class="val-unit">ng/mL</span><span class="val-badge concern">Low-Normal</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num dim">—</span><span class="val-unit">Not tested</span><span class="val-badge na">Gap</span></div></td>
+          <td class="marker-col"><span class="marker-label">PTH Intact</span><span class="marker-sublabel">Ref: 11–51 pg/mL</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num red">62</span><span class="val-unit">pg/mL · ↑ 3yr trend</span><span class="val-badge high">High</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">9.2</span><span class="val-unit">mg/dL (CMP)</span><span class="val-badge optimal">Normal</span></div></td>
+          <td class="marker-col"><span class="marker-label">Calcium</span><span class="marker-sublabel">Ref: 8.6–10.4</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num green">9.3</span><span class="val-unit">mg/dL</span><span class="val-badge optimal">Normal</span></div></td>
+        </tr>
+
+        <!-- BLOOD / IMMUNE -->
+        <tr>
+          <td colspan="3" style="padding:14px 0 6px; font-size:9px; letter-spacing:0.2em; color:var(--text-dim); text-transform:uppercase;">— Blood / Immune —</td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">6.1</span><span class="val-unit">Thousand/µL</span><span class="val-badge optimal">Normal</span></div></td>
+          <td class="marker-col"><span class="marker-label">WBC</span><span class="marker-sublabel">Ref: 3.8–10.8</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num green">4.61</span><span class="val-unit">×10³/µL</span><span class="val-badge optimal">Normal</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">14.3</span><span class="val-unit">g/dL</span><span class="val-badge optimal">Excellent</span></div></td>
+          <td class="marker-col"><span class="marker-label">Hemoglobin</span><span class="marker-sublabel">Ref: 11.7–15.5 g/dL</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num dim">—</span><span class="val-unit">Not tested</span><span class="val-badge na">—</span></div></td>
+        </tr>
+        <tr>
+          <td class="val-col"><div class="val-wrap"><span class="val-num green">&lt;0.2</span><span class="val-unit">mg/L</span><span class="val-badge optimal">Exceptional</span></div></td>
+          <td class="marker-col"><span class="marker-label">hs-CRP</span><span class="marker-sublabel">Optimal: &lt;1.0 mg/L</span></td>
+          <td class="val-col"><div class="val-wrap right"><span class="val-num dim">—</span><span class="val-unit">Not tested</span><span class="val-badge na">—</span></div></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- JOINT ACTION PLAN -->
+  <div class="section">
+    <div class="section-title">Joint Care Circle Action Plan</div>
+
+    <div class="joint-action">
+      <div class="ja-icon">♥</div>
+      <div class="ja-body">
+        <div class="ja-title">Shared Lp(a) + LDL Cardiovascular Risk — Cardiology Referral</div>
+        <div class="ja-text">Both members carry elevated Lp(a), suggesting a possible familial lipoprotein pattern. A shared cardiology consultation could address both women's risk profiles simultaneously — including ASCVD scoring, LDL targeting (&lt;70 mg/dL for both given Lp(a) burden), and evaluation of PCSK9 inhibitor candidacy. ApoB is borderline for both (83 and 84 mg/dL; optimal target &lt;80 mg/dL w/ Lp(a) elevation).</div>
+        <div class="ja-members"><span class="ja-tag both">Both Members</span><span class="ja-tag specialty">Cardiology</span></div>
+      </div>
+    </div>
+
+    <div class="joint-action">
+      <div class="ja-icon">🌸</div>
+      <div class="ja-body">
+        <div class="ja-title">Menopause Hormone Therapy Discussion — Both in the Critical Window</div>
+        <div class="ja-text">Cynthia (perimenopausal, 54) and Katie (confirmed postmenopausal, 53) are both within the 10-year window where MHT initiation has documented cardiovascular and bone-protective benefits per NAMS 2022. A menopause specialist consultation — even a shared telehealth session — could address both risk/benefit profiles with awareness of the shared Lp(a) cardiovascular pattern.</div>
+        <div class="ja-members"><span class="ja-tag both">Both Members</span><span class="ja-tag specialty">Menopause Specialist</span></div>
+      </div>
+    </div>
+
+    <div class="joint-action">
+      <div class="ja-icon">🦴</div>
+      <div class="ja-body">
+        <div class="ja-title">Bone Health Baseline — DXA Scans &amp; Full Bone Panel for Both</div>
+        <div class="ja-text">Katie has documented rising PTH (secondary hyperparathyroidism) requiring D3 supplementation and a DXA scan. Cynthia has no bone markers on file at all — Vitamin D, PTH, and phosphorus should be added to her next draw. Given shared menopausal status and possible familial health patterns, baseline bone mineral density testing is warranted for both members.</div>
+        <div class="ja-members"><span class="ja-tag katie">Katie: D3 + K2, DXA, PTH recheck 3mo</span><span class="ja-tag cynthia">Cynthia: Add Vit D, PTH, Phosphorus + DXA</span><span class="ja-tag specialty">Endocrinology</span></div>
+      </div>
+    </div>
+
+    <div class="joint-action">
+      <div class="ja-icon">⚗️</div>
+      <div class="ja-body">
+        <div class="ja-title">Fill Panel Gaps at Next Lab Draw — Coordinated Testing</div>
+        <div class="ja-text">Coordinate next lab draws to fill reciprocal gaps: Cynthia needs HbA1c, bone markers, hormonal panel (FSH, estradiol), B12, folate, and homocysteine. Katie needs hs-CRP, full CBC, creatinine/eGFR, and a comprehensive metabolic panel. Running coordinated panels enables direct Care Circle comparison at the next HerAI™ report cycle.</div>
+        <div class="ja-members"><span class="ja-tag cynthia">Cynthia: HbA1c, FSH, Vit D, B12, Folate</span><span class="ja-tag katie">Katie: hs-CRP, CBC, CMP, iron panel</span><span class="ja-tag specialty">Primary Care</span></div>
+      </div>
+    </div>
+
+    <div class="joint-action">
+      <div class="ja-icon">🛡</div>
+      <div class="ja-body">
+        <div class="ja-title">Katie: MMR Vaccination Assessment — Urgent Preventive</div>
+        <div class="ja-text">Katie's measles antibody status is non-immune — an MMR booster is recommended by ACIP guidelines. This is a low-risk, high-impact action. Note for Care Circle: if Cynthia has not had measles immunity verified recently, adding this to her next preventive panel is also recommended, particularly given documented waning immunity in adults.</div>
+        <div class="ja-members"><span class="ja-tag katie">Katie: MMR booster — urgent</span><span class="ja-tag cynthia">Cynthia: verify measles immunity</span><span class="ja-tag specialty">Preventive</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="report-footer">
+    This Care Circle report was generated by HerAI™ for informational and care coordination purposes only. It does not constitute medical diagnosis or replace licensed clinical judgment. All clinical evidence and literature references sourced via OpenEvidence API. Cynthia Nielson lab data: February 2, 2026 (Quest Diagnostics Cardio IQ®, CBC, CMP). Katie G. O'Brien lab data: February 25, 2026. &nbsp;|&nbsp; © 2026 HerAI™
+  </div>
+
+</div>
+</body>
+</html>
